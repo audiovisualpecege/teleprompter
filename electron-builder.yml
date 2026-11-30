@@ -68,6 +68,8 @@ mac:
     NSMicrophoneUsageDescription: O Tepê usa o microfone para acompanhar a sua leitura. O áudio é processado só neste computador.
 dmg:
   artifactName: Tepe-${version}-mac-${arch}.${ext}
+  # Nome do volume sem acento: o dmgbuild não monta a imagem com "ê" no nome do volume.
+  title: Tepe ${version}
 publish:
   provider: github
   owner: audiovisualpecege

@@ -25,6 +25,7 @@ describe('projeto: versão, ícone e instaladores', () => {
     expect(cfg.executableName).toBeUndefined();
     expect(cfg.mac.executableName).toBeUndefined();
     expect(cfg.win.executableName).toBe('Teleprompter');
+    expect(cfg.dmg.title).toMatch(/^[ -~]+$/);
     expect(cfg.win.target).toEqual([{ target: 'nsis', arch: ['x64'] }]);
     expect(cfg.mac.target).toEqual([{ target: 'dmg', arch: ['x64', 'arm64'] }]);
     expect(cfg.fileAssociations[0].ext).toBe('roteiro');
