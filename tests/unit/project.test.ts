@@ -20,6 +20,11 @@ describe('projeto: versão, ícone e instaladores', () => {
     // O nome mudou para Tepê na 1.2.0; o appId e o repositório continuam, para a atualização achar a versão nova.
     expect(cfg.productName).toBe('Tepê');
     expect(cfg.appId).toBe('br.com.chiarofilmes.teleprompter');
+    // No Mac, o executável segue o nome do app (os auxiliares do Electron dependem disso);
+    // no Windows, continua Teleprompter.exe, na mesma pasta sem acento da 1.1.0.
+    expect(cfg.executableName).toBeUndefined();
+    expect(cfg.mac.executableName).toBeUndefined();
+    expect(cfg.win.executableName).toBe('Teleprompter');
     expect(cfg.win.target).toEqual([{ target: 'nsis', arch: ['x64'] }]);
     expect(cfg.mac.target).toEqual([{ target: 'dmg', arch: ['x64', 'arm64'] }]);
     expect(cfg.fileAssociations[0].ext).toBe('roteiro');

@@ -3,7 +3,6 @@
 # O appId continua o mesmo da 1.0.0, para a versão nova instalar por cima da antiga.
 appId: br.com.chiarofilmes.teleprompter
 productName: Tepê
-executableName: Tepe
 copyright: Chiaro Filmes
 directories:
   output: dist
@@ -32,6 +31,11 @@ fileAssociations:
     icon: icons/icone
 win:
   icon: build/icons/icone.ico
+  # No Windows, o executável e a pasta de instalação continuam com o nome da 1.1.0 e sem acento
+  # (Teleprompter.exe): a versão nova instala no mesmo lugar, os atalhos fixados continuam
+  # valendo e o motor de voz Parakeet fica longe de caminhos com acento. O que aparece para quem
+  # usa (atalhos, instalador, lista de programas, janelas) diz Tepê.
+  executableName: Teleprompter
   target:
     - target: nsis
       arch:

@@ -44,11 +44,11 @@ function install(file: string): void {
 
 function installedExe(): string {
   const candidates = [
-    join(LOCALAPPDATA, 'Programs', 'teleprompter', 'Tepe.exe'),
-    join(LOCALAPPDATA, 'Programs', 'Teleprompter', 'Tepe.exe'),
+    join(LOCALAPPDATA, 'Programs', 'teleprompter', 'Teleprompter.exe'),
+    join(LOCALAPPDATA, 'Programs', 'Teleprompter', 'Teleprompter.exe'),
   ];
   const found = candidates.find((p) => existsSync(p));
-  if (!found) throw new Error(`Tepe.exe não encontrado em ${candidates.join(', ')}`);
+  if (!found) throw new Error(`Teleprompter.exe não encontrado em ${candidates.join(', ')}`);
   return found;
 }
 
