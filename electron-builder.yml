@@ -52,6 +52,9 @@ nsis:
   uninstallerIcon: build/icons/icone.ico
   uninstallDisplayName: Tepê
 mac:
+  # No Mac o pacote sai como Tepe.app, sem acento: com "ê" no nome do pacote o Electron não acha
+  # os seus processos auxiliares e fecha ao abrir. O build do Mac passa -c.productName=Tepe
+  # (script dist:mac e workflow de Release); as telas do programa continuam dizendo Tepê.
   icon: build/icons/icone.icns
   category: public.app-category.video
   target:

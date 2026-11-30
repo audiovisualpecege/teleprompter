@@ -50,6 +50,9 @@ describe('projeto: versão, ícone e instaladores', () => {
     expect(steps).toContain('npm run build');
     // Os instaladores nunca publicam sozinhos: só o job "publicar", na tag e com tudo verde.
     for (const m of wf.jobs.instaladores.strategy.matrix.include) expect(m.dist).toContain('--publish never');
+    // No Mac, o pacote sai sem acento (Tepe.app); ver o comentário em electron-builder.yml.
+    for (const m of wf.jobs.instaladores.strategy.matrix.include) if (m.dist.includes('--mac')) expect(m.dist).toContain('-c.productName=Tepe');
+    expect(pkg.scripts['dist:mac']).toContain('-c.productName=Tepe');
     expect(wf.jobs.publicar.if).toBe("startsWith(github.ref, 'refs/tags/')");
     expect(wf.jobs.publicar.needs).toEqual(['instaladores', 'instalar-windows', 'instalar-mac']);
     const publish = JSON.stringify(wf.jobs.publicar.steps);

@@ -32,12 +32,12 @@ jobs:
             os: macos-15-intel
             artifact: instalador-mac-x64
             files: dist/*-mac-x64.dmg
-            dist: npx electron-builder --mac --x64 --publish never
+            dist: npx electron-builder --mac --x64 --publish never -c.productName=Tepe
           - name: Mac Apple Silicon
             os: macos-latest
             artifact: instalador-mac-arm64
             files: dist/*-mac-arm64.dmg
-            dist: npx electron-builder --mac --arm64 --publish never
+            dist: npx electron-builder --mac --arm64 --publish never -c.productName=Tepe
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:

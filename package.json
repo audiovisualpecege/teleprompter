@@ -22,7 +22,7 @@
     "test:voice": "vitest run --project voice --passWithNoTests",
     "test:e2e": "npm run build:test && playwright test",
     "dist:win": "npm run build && electron-builder --win --x64",
-    "dist:mac": "npm run build && electron-builder --mac --x64 --arm64"
+    "dist:mac": "npm run build && electron-builder --mac --x64 --arm64 -c.productName=Tepe"
   },
   "dependencies": {
     "@solar-icons/react": "^2.7.0",
