@@ -1,8 +1,8 @@
-# Como usar o Teleprompter
+# Como usar o Tepê
 
-O Teleprompter da Chiaro Filmes passa o roteiro nos monitores de TP do estúdio, com a rolagem feita por um operador ou acompanhando a sua voz. Funciona sem internet, no Windows e no Mac.
+O Tepê, o teleprompter da Chiaro Filmes, passa o roteiro nos monitores de TP do estúdio, com a rolagem feita por um operador ou acompanhando a sua voz. Funciona sem internet, no Windows e no Mac.
 
-Versão deste guia: 1.1.0.
+Versão deste guia: 1.2.0. Até a 1.1.0, o programa se chamava Teleprompter; quem atualiza mantém os ajustes, as saídas lembradas e os atalhos.
 
 ## 1. Baixar o instalador
 
@@ -10,9 +10,9 @@ Os instaladores ficam na página de versões do programa: <https://github.com/au
 
 | Computador | Arquivo |
 |---|---|
-| Windows 10 ou 11 (64 bits) | `Teleprompter-1.1.0-win-x64.exe` |
-| Mac com Apple Silicon (M1, M2, M3, M4) | `Teleprompter-1.1.0-mac-arm64.dmg` |
-| Mac com processador Intel | `Teleprompter-1.1.0-mac-x64.dmg` |
+| Windows 10 ou 11 (64 bits) | `Tepe-1.2.0-win-x64.exe` |
+| Mac com Apple Silicon (M1, M2, M3, M4) | `Tepe-1.2.0-mac-arm64.dmg` |
+| Mac com processador Intel | `Tepe-1.2.0-mac-x64.dmg` |
 
 No Mac, para saber qual é o seu: menu Apple, "Sobre Este Mac". Se aparecer "Chip Apple M...", use o `arm64`; se aparecer "Processador Intel", use o `x64`.
 
@@ -20,33 +20,33 @@ O instalador já traz tudo, inclusive o reconhecimento de voz. Depois de instala
 
 ## 2. Instalar no Windows
 
-1. Abra `Teleprompter-1.1.0-win-x64.exe`.
+1. Abra `Tepe-1.2.0-win-x64.exe`.
 2. O instalador não tem assinatura de código, então o Windows pode mostrar a tela azul "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**. Isso só acontece na primeira vez.
 3. Escolha a pasta (ou deixe a sugerida) e conclua.
-4. O Teleprompter aparece no menu Iniciar e na Área de Trabalho, com o ícone do teleprompter.
+4. O Tepê aparece no menu Iniciar e na Área de Trabalho, com o ícone do teleprompter.
 
 Para atualizar, instale a versão nova por cima. Os ajustes deste computador (saídas, atalhos, microfone, voz, velocidade e aparência) e os roteiros salvos continuam como estavam.
 
 ## 3. Instalar no Mac e liberar na primeira abertura
 
-1. Abra o arquivo `.dmg` e arraste o **Teleprompter** para a pasta **Aplicativos**.
-2. Abra a pasta Aplicativos e dê dois cliques no Teleprompter.
+1. Abra o arquivo `.dmg` e arraste o **Tepê** para a pasta **Aplicativos**.
+2. Abra a pasta Aplicativos e dê dois cliques no Tepê.
 3. O programa não tem assinatura da Apple, então o Mac avisa que não pode verificar o desenvolvedor. Faça uma vez:
-   - No macOS 15 (Sequoia) ou mais novo: clique em **OK** no aviso, abra **Ajustes do Sistema**, **Privacidade e Segurança**, role até o fim e clique em **Abrir Mesmo Assim** ao lado do Teleprompter. Confirme com a senha do Mac e clique em **Abrir**.
-   - No macOS 14 (Sonoma) ou anterior: na pasta Aplicativos, clique no Teleprompter com o botão direito (ou Control e clique), escolha **Abrir** e, no aviso, clique em **Abrir** de novo.
+   - No macOS 15 (Sequoia) ou mais novo: clique em **OK** no aviso, abra **Ajustes do Sistema**, **Privacidade e Segurança**, role até o fim e clique em **Abrir Mesmo Assim** ao lado do Tepê. Confirme com a senha do Mac e clique em **Abrir**.
+   - No macOS 14 (Sonoma) ou anterior: na pasta Aplicativos, clique no Tepê com o botão direito (ou Control e clique), escolha **Abrir** e, no aviso, clique em **Abrir** de novo.
 4. Se o Mac disser que o app "está danificado", abra o Terminal e rode o comando abaixo, depois abra o programa de novo:
 
    ```
-   xattr -dr com.apple.quarantine /Applications/Teleprompter.app
+   xattr -dr com.apple.quarantine /Applications/Tepê.app
    ```
 
-Depois da primeira vez, o Teleprompter abre normalmente, pelo Dock ou pelo Launchpad.
+Depois da primeira vez, o Tepê abre normalmente, pelo Dock ou pelo Launchpad.
 
 ## 4. Permissão do microfone
 
 A rolagem por voz precisa do microfone. O áudio é processado só neste computador e nada sai dele.
 
-- **Mac:** na primeira vez que você liga a voz, o Mac pergunta se o Teleprompter pode usar o microfone. Clique em **Permitir**. Se negou sem querer: **Ajustes do Sistema**, **Privacidade e Segurança**, **Microfone**, ligue o Teleprompter e ligue a voz de novo.
+- **Mac:** na primeira vez que você liga a voz, o Mac pergunta se o Tepê pode usar o microfone. Clique em **Permitir**. Se negou sem querer: **Ajustes do Sistema**, **Privacidade e Segurança**, **Microfone**, ligue o Tepê e ligue a voz de novo.
 - **Windows:** se a voz disser que não tem permissão, abra **Configurações**, **Privacidade e segurança**, **Microfone** e ligue "Permitir que aplicativos da área de trabalho acessem o microfone".
 
 ## 5. Preparar o roteiro
@@ -92,7 +92,7 @@ Todas as telas (prévia e saídas) ficam sempre no mesmo ponto.
    - **Perto** (padrão): o texto avança só um pouco à frente do que você lê.
    - **Pulos para a frente**: o texto também salta para uma frase dita com clareza mais à frente.
 4. Aperte **Voz** (ou a tecla **V**). O estado aparece ao lado das ações: **Preparando**, **Ouvindo**, **Esperando** (quando você improvisa ou pausa) ou **Falhou**.
-5. Leia normalmente, na faixa. O texto acompanha a leitura: a linha sobe conforme você a lê, e ao terminar a linha a seguinte já está na faixa. Ele espera quando você sai do roteiro e nunca volta sozinho.
+5. Leia normalmente, na faixa. O texto acompanha a leitura: a faixa fica sempre sobre uma linha inteira, a que você está lendo, e quando falta só a última palavra a linha seguinte já sobe para a faixa. Ele espera quando você sai do roteiro e nunca volta sozinho.
 
 Os botões, as teclas e o pedal valem sempre por cima da voz, e a voz continua dali. Ligar a voz pausa a rolagem automática, e iniciar a automática desliga a voz. Se o microfone cair ou o computador não der conta, uma faixa vermelha diz o motivo, o texto fica parado e visível nas saídas, e a voz volta sozinha quando o problema se resolve.
 
@@ -116,7 +116,7 @@ Os botões, as teclas e o pedal valem sempre por cima da voz, e a voz continua d
 
 ## 10. Versão, versão nova e voltar ao padrão
 
-- A versão aparece no canto inferior direito da tela de controle (por exemplo, `v1.1.0`) e na aba **Sobre**.
+- A versão aparece no canto inferior direito da tela de controle (por exemplo, `v1.2.0`) e na aba **Sobre**.
 - Quando sai uma versão nova, a tela de controle avisa ao abrir. **Baixar e instalar** baixa o instalador para a pasta Downloads e o abre; siga o instalador como na primeira vez. **Fechar** esconde o aviso até a próxima abertura. Sem internet, nada aparece. As saídas nunca mostram o aviso.
 - A aba **Sobre** mostra também o motor de voz em uso, o atraso médio da voz e o botão **Abrir pasta de registros**. Ao relatar um problema, diga a versão e envie os arquivos dessa pasta.
 - **Voltar ao padrão**, na aba Sobre, pede confirmação e devolve todos os ajustes deste computador: velocidade 1,00x, voz no modo "Perto" com o Vosk, atalhos padrão e saídas sem inversão. Os roteiros salvos não mudam.
@@ -127,7 +127,7 @@ Faça esta conferência na instalação de cada estúdio e a cada versão nova, 
 
 **Instalação**
 
-- [ ] O programa instala e abre no tema escuro, com `v1.1.0` no canto inferior direito.
+- [ ] O programa instala e abre no tema escuro, com `v1.2.0` no canto inferior direito.
 - [ ] O atalho do menu Iniciar (Windows) ou o Dock (Mac) mostra o ícone do teleprompter.
 - [ ] Com o cabo de rede desligado e o Wi-Fi desligado, o programa abre e a voz chega a "Ouvindo".
 

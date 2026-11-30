@@ -1,7 +1,16 @@
 # Changelog
 
-Todas as versões do Teleprompter, com o que muda para quem usa.
+Todas as versões do Tepê (até a 1.1.0, Teleprompter), com o que muda para quem usa.
 A versão segue o padrão MAJOR.MINOR.PATCH e mora só no `version` do `package.json`.
+
+## 1.2.0 (2026-11-30)
+
+O programa agora se chama Tepê e ganhou o seu mascote. A voz também mudou.
+
+- Rolagem por voz: a faixa não para mais entre duas linhas. Ela fica sempre sobre uma linha inteira, a que você está lendo, como quando o texto anda pelos botões. Quando falta só a última palavra da linha, a linha seguinte já sobe para a faixa, porque o reconhecimento chega um pouco depois da sua fala.
+- Novo nome: Tepê. Ele aparece no topo da tela de controle, no título das janelas, no menu Iniciar, no Dock, na aba Sobre e no aviso de versão nova. Os instaladores passam a se chamar `Tepe-1.2.0-...`.
+- O Tepê, mascote do programa, aparece no topo da tela de controle, nos primeiros passos, na aba Sobre e no aviso de versão nova. As saídas de TP continuam só com o texto.
+- Quem atualiza da 1.1.0 ou de antes mantém os ajustes, as saídas lembradas, os atalhos e o microfone escolhido. Os arquivos `.roteiro` continuam abrindo como antes.
 
 ## 1.1.0 (2026-11-27)
 

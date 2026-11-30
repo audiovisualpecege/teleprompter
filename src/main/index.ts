@@ -9,6 +9,7 @@
 import { join } from 'node:path';
 import * as electron from 'electron';
 import { app, ipcMain, MessageChannelMain, Menu, nativeTheme, protocol, systemPreferences, utilityProcess } from 'electron';
+import { USER_DATA_DIR } from '@shared/defaults';
 import { PARAKEET_EXIT_MESSAGE, PARAKEET_PORT_CHANNEL, type ClockPong, type VoiceRunCommand } from '@shared/ipc';
 import { processNow } from '@shared/motion';
 import icon from '../../build/icons/256x256.png?asset';
@@ -34,6 +35,9 @@ import { RELEASES_URL, UpdateChecker } from './updates';
 
 // Só no build de teste: cada teste de ponta a ponta usa a sua própria pasta de usuário.
 if (__TP_TEST__ && process.env.TP_USER_DATA) app.setPath('userData', process.env.TP_USER_DATA);
+// O programa passou a se chamar Tepê na 1.2.0; os dados ficam na pasta de antes. O build de
+// teste continua na sua própria pasta ("Tepê Teste"), longe dos ajustes de quem usa.
+else if (!__TP_TEST__) app.setPath('userData', join(app.getPath('appData'), USER_DATA_DIR));
 // Só no build de teste: janelas cobertas ou fora da frente continuam desenhando, para as
 // sondas de posição das saídas virtuais andarem como numa tela de verdade.
 if (__TP_TEST__) {

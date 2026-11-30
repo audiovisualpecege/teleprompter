@@ -5,7 +5,7 @@
  * O build de produção não tem ganchos de teste: tudo é lido do DOM e do pacote.
  */
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { _electron as electron, expect, test } from '@playwright/test';
@@ -20,9 +20,12 @@ test('E2E-014 abrir o DMG no Mac com a versão e o tema Noite', async () => {
   const work = mkdtempSync(join(tmpdir(), 'tp-dmg-'));
   const mount = join(work, 'volume');
   execFileSync('hdiutil', ['attach', DMG, '-nobrowse', '-readonly', '-mountpoint', mount], { stdio: 'inherit' });
-  const app = join(work, 'Teleprompter.app');
+  // O app se chama Tepê.app: procura o .app no volume, sem depender da forma do "ê" no disco.
+  const app = join(work, 'Tepe.app');
   try {
-    cpSync(join(mount, 'Teleprompter.app'), app, { recursive: true, verbatimSymlinks: true });
+    const bundle = readdirSync(mount).find((f) => f.endsWith('.app'));
+    if (!bundle) throw new Error('Nenhum .app no DMG');
+    cpSync(join(mount, bundle), app, { recursive: true, verbatimSymlinks: true });
   } finally {
     execFileSync('hdiutil', ['detach', mount, '-force'], { stdio: 'inherit' });
   }
@@ -35,9 +38,11 @@ test('E2E-014 abrir o DMG no Mac com a versão e o tema Noite', async () => {
   expect(icns.equals(readFileSync(join(ROOT, 'build', 'icons', 'icone.icns')))).toBe(true);
   expect(plist).toContain('NSMicrophoneUsageDescription');
   expect(plist).toContain(`<string>${VERSION}</string>`);
+  const executable = /<key>CFBundleExecutable<\/key>\s*<string>([^<]+)<\/string>/.exec(plist)?.[1] ?? '';
+  expect(executable).not.toBe('');
 
   const electronApp = await electron.launch({
-    executablePath: join(app, 'Contents', 'MacOS', 'Teleprompter'),
+    executablePath: join(app, 'Contents', 'MacOS', executable),
     args: ['--no-sandbox'],
   });
   try {

@@ -249,18 +249,25 @@ describe('VoiceController: ligar e desligar seguidos, automática e fim do texto
     v.clock.advance(400);
     v.hear('o', 'teleprompter', 'da', 'chiaro', 'acompanha');
     expect(v.vc.trackerCursor).toBe(4);
-    expect(segmentTarget(v.store.engine.segment)).toBeCloseTo(lineY(v, 1), 3);
+    expect(segmentTarget(v.store.engine.segment)).toBe(lineY(v, 1));
   });
 
-  it('Correção 1: no meio de uma linha, o texto sobe na proporção do que já foi lido dela', async () => {
+  it('Correção 2: no meio de uma linha, a faixa fica inteira na linha que está sendo lida, nunca entre duas', async () => {
     const v = await createTestVoice();
     await v.listen();
     v.clock.advance(400);
     v.hear('chiaro', 'acompanha', 'a', 'leitura', 'de', 'quem');
     expect(v.vc.trackerCursor).toBe(8);
-    const y = segmentTarget(v.store.engine.segment);
-    expect(y).toBeGreaterThan(lineY(v, 1));
-    expect(y).toBeLessThan(lineY(v, 2));
+    expect(segmentTarget(v.store.engine.segment)).toBe(lineY(v, 1));
+  });
+
+  it('Correção 2: faltando só a última palavra da linha, a seguinte já vai para a faixa', async () => {
+    const v = await createTestVoice();
+    await v.listen();
+    v.clock.advance(400);
+    v.hear('chiaro', 'acompanha', 'a', 'leitura', 'de', 'quem', 'lê', 'o');
+    expect(v.vc.trackerCursor).toBe(10);
+    expect(segmentTarget(v.store.engine.segment)).toBe(lineY(v, 2));
   });
 });
 

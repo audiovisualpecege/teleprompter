@@ -1,6 +1,6 @@
 /**
  * E2E-013 (CI Windows), sobre o instalador de produção gerado pelo workflow de Release:
- * 1. instalar `Teleprompter-<versão>-win-x64.exe /S`: o atalho do menu Iniciar existe e
+ * 1. instalar `Tepe-<versão>-win-x64.exe /S`: o atalho do menu Iniciar existe e
  *    mostra o ícone do teleprompter;
  * 2. com a rede do programa bloqueada no firewall, a tela abre e a voz com WAV falso
  *    chega a "Ouvindo";
@@ -25,7 +25,7 @@ const LOCALAPPDATA = process.env.LOCALAPPDATA ?? '';
 const USER_DATA = join(APPDATA, 'Teleprompter');
 const SETTINGS = join(USER_DATA, 'ajustes.json');
 const LOG = join(USER_DATA, 'logs', 'teleprompter.log');
-const SHORTCUT = join(APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Teleprompter.lnk');
+const SHORTCUT = join(APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Tepê.lnk');
 const VOZ = join(ROOT, 'tests', 'fixtures', 'voz');
 const WAV = join(VOZ, 'sintetica', 'leitura-continua.wav');
 const ROTEIRO = readFileSync(join(VOZ, 'roteiro.txt'), 'utf8');
@@ -44,11 +44,11 @@ function install(file: string): void {
 
 function installedExe(): string {
   const candidates = [
-    join(LOCALAPPDATA, 'Programs', 'teleprompter', 'Teleprompter.exe'),
-    join(LOCALAPPDATA, 'Programs', 'Teleprompter', 'Teleprompter.exe'),
+    join(LOCALAPPDATA, 'Programs', 'teleprompter', 'Tepe.exe'),
+    join(LOCALAPPDATA, 'Programs', 'Teleprompter', 'Tepe.exe'),
   ];
   const found = candidates.find((p) => existsSync(p));
-  if (!found) throw new Error(`Teleprompter.exe não encontrado em ${candidates.join(', ')}`);
+  if (!found) throw new Error(`Tepe.exe não encontrado em ${candidates.join(', ')}`);
   return found;
 }
 

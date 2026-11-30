@@ -22,9 +22,22 @@
 }
 .tp-filebar-title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-4);
   min-width: 0;
+}
+.tp-brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* O Tepê, mascote do programa (src/renderer/shared/Tepe.tsx): ilustração, nunca botão. */
+.tp-tepe {
+  flex: none;
+  width: auto;
+  user-select: none;
+  pointer-events: none;
 }
 .tp-brand-title {
   margin: 0;
@@ -108,6 +121,15 @@
   justify-content: center;
   padding: var(--space-8) var(--space-10);
   background: var(--gradient-protecao);
+}
+.tp-first-steps {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.tp-first-steps-tepe {
+  max-height: 70%;
 }
 .tp-first-steps ol {
   list-style: none;
@@ -655,6 +677,21 @@ select option {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+.tp-about-intro {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.tp-about-intro .tp-muted {
+  margin: var(--space-1) 0 0;
+}
+.tp-about-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  text-transform: uppercase;
+  color: var(--text-brand);
 }
 .tp-about-section .tp-section-label {
   margin: 0;

@@ -43,7 +43,7 @@ describe('Como usar', () => {
 
   it('links só para github.com/audiovisualpecege/teleprompter, nomes da versão atual e sem travessão', () => {
     for (const url of doc.match(/https?:\/\/[^\s)>]+/g) ?? []) expect(url).toMatch(/^https:\/\/github\.com\/audiovisualpecege\/teleprompter\//);
-    for (const s of ['win-x64.exe', 'mac-arm64.dmg', 'mac-x64.dmg']) expect(doc).toContain(`Teleprompter-${VERSION}-${s}`);
+    for (const s of ['win-x64.exe', 'mac-arm64.dmg', 'mac-x64.dmg']) expect(doc).toContain(`Tepe-${VERSION}-${s}`);
     expect(doc).not.toMatch(/[—–]/);
     expect(read('README.md')).not.toMatch(/[—–]/);
   });
@@ -55,7 +55,7 @@ describe('_instaladores.txt e CHANGELOG', () => {
       .split(/\r?\n/)
       .filter((l) => l && !l.startsWith('#'));
     const urls = lines.map((l) => l.split(' | ')[0]);
-    const base = `https://github.com/audiovisualpecege/teleprompter/releases/download/v${VERSION}/Teleprompter-${VERSION}-`;
+    const base = `https://github.com/audiovisualpecege/teleprompter/releases/download/v${VERSION}/Tepe-${VERSION}-`;
     expect(urls.sort()).toEqual([`${base}mac-arm64.dmg`, `${base}mac-x64.dmg`, `${base}win-x64.exe`]);
     for (const l of lines) expect(l.split(' | ')[1]).toBeTruthy();
   });

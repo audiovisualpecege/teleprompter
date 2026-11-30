@@ -7,6 +7,8 @@
  * Não é um diálogo: é uma faixa fina sob a barra do arquivo, que não cobre nenhum botão,
  * não toma o foco e não interrompe a rolagem.
  */
+import { PRODUCT_NAME } from '@shared/defaults';
+import { Tepe } from '../shared/Tepe';
 import { Button } from '../shared/ui/chiaro';
 import { useControlStore, useSnapshot } from './hooks';
 
@@ -22,12 +24,13 @@ export function UpdateNotice() {
 
   return (
     <aside className="tp-update" role="status" aria-label="Versão nova">
+      <Tepe pose="megafone" height={36} />
       <div className="tp-update-body">
         <p className="tp-update-title">Versão nova</p>
         <p className="tp-update-text">
           {done
             ? `O instalador da versão ${update.version} foi aberto. Siga as instruções dele para atualizar.`
-            : `A versão ${update.version} do Teleprompter está disponível.`}
+            : `A versão ${update.version} do ${PRODUCT_NAME} está disponível.`}
         </p>
       </div>
       {downloading && (

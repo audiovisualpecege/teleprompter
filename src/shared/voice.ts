@@ -18,7 +18,7 @@ export const NO_MIC_MESSAGE = 'Nenhum microfone encontrado. Ligue um microfone e
 /** Como dar a permissão de microfone em cada sistema (US-028 EC-2). */
 export function micDeniedMessage(platform: string): string {
   if (platform === 'darwin') {
-    return 'O programa não tem permissão para usar o microfone. Abra Ajustes do Sistema, Privacidade e Segurança, Microfone, ligue o Teleprompter e tente de novo';
+    return 'O programa não tem permissão para usar o microfone. Abra Ajustes do Sistema, Privacidade e Segurança, Microfone, ligue o Tepê e tente de novo';
   }
   return 'O programa não tem permissão para usar o microfone. Abra Configurações, Privacidade e segurança, Microfone, ligue "Permitir que aplicativos da área de trabalho acessem o microfone" e tente de novo';
 }

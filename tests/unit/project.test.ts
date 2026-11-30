@@ -15,8 +15,11 @@ describe('projeto: versão, ícone e instaladores', () => {
 
   it('electron-builder: nomes dos instaladores com a versão, NSIS x64, DMG x64 e arm64, .roteiro e modelos', () => {
     const cfg = parse(read('electron-builder.yml'));
-    expect(cfg.win.artifactName).toBe('Teleprompter-${version}-win-${arch}.${ext}');
-    expect(cfg.mac.artifactName).toBe('Teleprompter-${version}-mac-${arch}.${ext}');
+    expect(cfg.win.artifactName).toBe('Tepe-${version}-win-${arch}.${ext}');
+    expect(cfg.mac.artifactName).toBe('Tepe-${version}-mac-${arch}.${ext}');
+    // O nome mudou para Tepê na 1.2.0; o appId e o repositório continuam, para a atualização achar a versão nova.
+    expect(cfg.productName).toBe('Tepê');
+    expect(cfg.appId).toBe('br.com.chiarofilmes.teleprompter');
     expect(cfg.win.target).toEqual([{ target: 'nsis', arch: ['x64'] }]);
     expect(cfg.mac.target).toEqual([{ target: 'dmg', arch: ['x64', 'arm64'] }]);
     expect(cfg.fileAssociations[0].ext).toBe('roteiro');
@@ -45,7 +48,7 @@ describe('projeto: versão, ícone e instaladores', () => {
     expect(wf.jobs.publicar.needs).toEqual(['instaladores', 'instalar-windows', 'instalar-mac']);
     const publish = JSON.stringify(wf.jobs.publicar.steps);
     expect(publish).toContain('GH_TOKEN');
-    for (const suffix of ['win-x64.exe', 'mac-x64.dmg', 'mac-arm64.dmg']) expect(publish).toContain(`Teleprompter-$VERSAO-${suffix}`);
+    for (const suffix of ['win-x64.exe', 'mac-x64.dmg', 'mac-arm64.dmg']) expect(publish).toContain(`Tepe-$VERSAO-${suffix}`);
     expect(JSON.stringify(wf.jobs['instalar-windows'].steps)).toContain('tests/instalacao/windows.spec.ts');
     expect(JSON.stringify(wf.jobs['instalar-mac'].steps)).toContain('tests/instalacao/mac.spec.ts');
     const builder = parse(read('electron-builder.yml'));

@@ -1,6 +1,9 @@
-# Instaladores do Teleprompter (ADR-009). O número da versão vem só do package.json.
+# Instaladores do Tepê, o teleprompter da Chiaro (ADR-009). O número da versão vem só do package.json.
+# Nomes de arquivo sem acento (Tepe-...): o GitHub troca acentos nos nomes dos arquivos da Release.
+# O appId continua o mesmo da 1.0.0, para a versão nova instalar por cima da antiga.
 appId: br.com.chiarofilmes.teleprompter
-productName: Teleprompter
+productName: Tepê
+executableName: Tepe
 copyright: Chiaro Filmes
 directories:
   output: dist
@@ -22,8 +25,8 @@ extraResources:
       - '**/*'
 fileAssociations:
   - ext: roteiro
-    name: Roteiro do Teleprompter
-    description: Roteiro do Teleprompter
+    name: Roteiro do Tepê
+    description: Roteiro do Tepê
     mimeType: application/x-teleprompter-roteiro
     role: Editor
     icon: icons/icone
@@ -33,17 +36,17 @@ win:
     - target: nsis
       arch:
         - x64
-  artifactName: Teleprompter-${version}-win-${arch}.${ext}
+  artifactName: Tepe-${version}-win-${arch}.${ext}
 nsis:
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Teleprompter
+  shortcutName: Tepê
   installerIcon: build/icons/icone.ico
   uninstallerIcon: build/icons/icone.ico
-  uninstallDisplayName: Teleprompter
+  uninstallDisplayName: Tepê
 mac:
   icon: build/icons/icone.icns
   category: public.app-category.video
@@ -56,11 +59,11 @@ mac:
   identity: '-'
   hardenedRuntime: false
   gatekeeperAssess: false
-  artifactName: Teleprompter-${version}-mac-${arch}.${ext}
+  artifactName: Tepe-${version}-mac-${arch}.${ext}
   extendInfo:
-    NSMicrophoneUsageDescription: O Teleprompter usa o microfone para acompanhar a sua leitura. O áudio é processado só neste computador.
+    NSMicrophoneUsageDescription: O Tepê usa o microfone para acompanhar a sua leitura. O áudio é processado só neste computador.
 dmg:
-  artifactName: Teleprompter-${version}-mac-${arch}.${ext}
+  artifactName: Tepe-${version}-mac-${arch}.${ext}
 publish:
   provider: github
   owner: audiovisualpecege

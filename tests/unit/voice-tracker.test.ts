@@ -6,6 +6,7 @@ import type { ScriptToken } from '@shared/types';
 import {
   buildScriptTokens,
   resyncFromBand,
+  voiceTargetY,
   track,
   wordSimilarity,
   type TrackerInput,
@@ -196,5 +197,50 @@ describe('vocabulário do Vosk', () => {
     ]);
     // O alinhador compara sem acento: as duas formas dão os mesmos tokens.
     expect(normalizeTokens(spokenTokens('Gravação no estúdio').join(' '))).toEqual(normalizeTokens('Gravação no estúdio'));
+  });
+});
+
+describe('Correção 2: alvo da voz sempre numa linha inteira', () => {
+  // Linhas manuais: "um dois tres" | "quatro" | "cinco seis sete" | "oito nove".
+  const TEXT = 'um dois tres quatro cinco seis sete oito nove';
+  const LINES = [
+    { start: 0, end: 13, y: 0 },
+    { start: 13, end: 20, y: 100 },
+    { start: 20, end: 36, y: 200 },
+    { start: 36, end: 45, y: 300 },
+  ];
+  const T = buildScriptTokens(TEXT, LINES);
+  const at = (cursor: number): number | null => voiceTargetY(T, LINES, cursor);
+
+  it('para qualquer cursor, o alvo é o início de uma linha, nunca um ponto entre duas', () => {
+    const ys = new Set(LINES.map((l) => l.y));
+    for (let c = 0; c < T.length; c++) expect(ys.has(at(c) as number)).toBe(true);
+    // E também no texto de teste diagramado de verdade.
+    const lines = layoutScript(SCRIPT, DEFAULT_APPEARANCE, measure).lines;
+    const real = new Set(lines.map((l) => l.y));
+    for (let c = 0; c < TOKENS.length; c++) expect(real.has(voiceTargetY(TOKENS, lines, c) as number)).toBe(true);
+  });
+
+  it('a faixa fica na linha da próxima palavra a ler', () => {
+    expect(T.map((t) => t.line)).toEqual([0, 0, 0, 1, 2, 2, 2, 3, 3]);
+    expect(at(0)).toBe(0); // leu "um": lê "dois", na linha 0
+    expect(at(2)).toBe(100); // leu a linha 0 inteira: a linha 1 está na faixa
+    expect(at(4)).toBe(200); // leu "cinco": lê "seis", na linha 2
+  });
+
+  it('uma palavra antes do fim da linha, a seguinte já vai para a faixa (o reconhecedor chega atrasado)', () => {
+    expect(at(1)).toBe(100); // leu "dois", falta só "tres"
+    expect(at(5)).toBe(300); // leu "seis", falta só "sete"
+  });
+
+  it('uma linha de uma palavra só nunca é pulada', () => {
+    expect(at(2)).toBe(100); // terminou a linha 0: vai para "quatro", não direto para a linha 2
+    expect(at(3)).toBe(200); // leu "quatro": a linha 2
+  });
+
+  it('na última linha, a faixa fica nela', () => {
+    expect(at(7)).toBe(300);
+    expect(at(8)).toBe(300);
+    expect(at(99)).toBeNull();
   });
 });

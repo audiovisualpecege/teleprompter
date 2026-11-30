@@ -1,4 +1,4 @@
-# Instaladores do Teleprompter (ADR-009) e Release em github.com/audiovisualpecege/teleprompter.
+# Instaladores do Tepê, o teleprompter da Chiaro (ADR-009), e Release em github.com/audiovisualpecege/teleprompter.
 #
 # - Em todo envio de tag v1.2.3 (igual ao version do package.json) e sob demanda: testes,
 #   instaladores do Windows e do Mac (Intel e Apple Silicon) e os testes de instalação
@@ -198,9 +198,9 @@ jobs:
           VERSAO="${GITHUB_REF_NAME#v}"
           gh release create "$GITHUB_REF_NAME" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Teleprompter $VERSAO" \
+            --title "Tepê $VERSAO" \
             --notes-file notas.md \
             --latest \
-            "instaladores/instalador-windows/Teleprompter-$VERSAO-win-x64.exe" \
-            "instaladores/instalador-mac-x64/Teleprompter-$VERSAO-mac-x64.dmg" \
-            "instaladores/instalador-mac-arm64/Teleprompter-$VERSAO-mac-arm64.dmg"
+            "instaladores/instalador-windows/Tepe-$VERSAO-win-x64.exe" \
+            "instaladores/instalador-mac-x64/Tepe-$VERSAO-mac-x64.dmg" \
+            "instaladores/instalador-mac-arm64/Tepe-$VERSAO-mac-arm64.dmg"

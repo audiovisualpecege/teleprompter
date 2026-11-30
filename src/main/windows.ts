@@ -3,6 +3,7 @@
  * desligado e a ponte do preload como única passagem para o principal.
  */
 import { join } from 'node:path';
+import { PRODUCT_NAME } from '@shared/defaults';
 import type { Platform, Rect, WindowLike } from './platform';
 
 /** Fundo da janela de controle: Noite (`--surface-page` do tema Noite), para nunca piscar claro. */
@@ -28,7 +29,7 @@ export function createControlWindow(platform: Platform, paths: WindowPaths): Win
     minWidth: 960,
     minHeight: 640,
     show: false,
-    title: 'Teleprompter',
+    title: PRODUCT_NAME,
     icon: paths.icon,
     backgroundColor: CONTROL_BACKGROUND,
     autoHideMenuBar: true,
@@ -73,7 +74,7 @@ export function createOutputWindow(
     minimizable: false,
     maximizable: false,
     skipTaskbar: true,
-    title: 'Teleprompter: saída',
+    title: `${PRODUCT_NAME}: saída`,
     icon: paths.icon,
     backgroundColor: opts.backgroundColor,
     fullscreen: (opts.fullscreen ?? true) && !opts.isMac,

@@ -6,10 +6,13 @@
  * - "Voltar ao padrão" pede confirmação no `Dialog` da Chiaro e só o botão do diálogo
  *   manda `cmd:settings resetAll` (US-036 AC-2);
  * - a assinatura "um produto Chiaro Filmes", com o logo branco da Chiaro. O logo é só a
- *   assinatura: o ícone do programa é o do teleprompter.
+ *   assinatura: o ícone do programa é o do teleprompter;
+ * - o Tepê, mascote do programa, ao lado do nome.
  */
 import { useState } from 'react';
+import { PRODUCT_NAME } from '@shared/defaults';
 import type { EngineId } from '@shared/types';
+import { Tepe } from '../shared/Tepe';
 import { Button, CHIARO_LOGO_BASE, Dialog, Logo } from '../shared/ui/chiaro';
 import { useControlStore, useSnapshot } from './hooks';
 
@@ -68,7 +71,16 @@ export function AboutPanel() {
   return (
     <div className="tp-about">
       <section className="tp-about-section" aria-label="Programa">
-        <h3 className="tp-section-label">Teleprompter</h3>
+        <div className="tp-about-intro">
+          <Tepe pose="principal" height={132} />
+          <div>
+            <h3 className="tp-about-name" aria-label={PRODUCT_NAME}>
+              <span className="tp-title-light">Te</span>
+              <span className="tp-title-bold">pê</span>
+            </h3>
+            <p className="tp-muted">O teleprompter da Chiaro Filmes.</p>
+          </div>
+        </div>
         <dl className="tp-about-list">
           <div>
             <dt>Versão</dt>

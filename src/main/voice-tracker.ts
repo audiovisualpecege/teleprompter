@@ -233,24 +233,30 @@ export function track(input: TrackerInput, params: TrackerParams = DEFAULT_TRACK
 }
 
 /**
- * Alvo da rolagem para o cursor (o último token lido): a linha dele sobe na proporção do
- * que já foi lido dela, e no fim da linha a seguinte já está na faixa. Assim a faixa fica
- * no que a pessoa está lendo, e não na linha que ela acabou de ler. Na última linha, o
- * alvo é a própria linha. Sem linha para o cursor, devolve `null`.
+ * Alvo da rolagem para o cursor (o último token lido): sempre o início de uma linha, a
+ * mesma posição em que param Subir, Descer e Voltar ao início, nunca um ponto entre duas
+ * linhas. A faixa fica na linha da próxima palavra a ler. Quando falta só a última palavra
+ * de uma linha já começada, a linha seguinte já vai para a faixa: o reconhecedor chega um
+ * pouco atrasado, e assim a troca acontece quando a pessoa termina a linha. No fim do
+ * texto, o alvo é a linha do cursor. Sem linha para o cursor, devolve `null`.
  */
 export function voiceTargetY(
   tokens: readonly ScriptToken[],
-  lines: readonly Pick<LayoutLine, 'start' | 'end' | 'y'>[],
+  lines: readonly Pick<LayoutLine, 'y'>[],
   cursor: number,
 ): number | null {
   const token = tokens[cursor];
-  const line = token ? lines[token.line] : undefined;
-  if (!token || !line) return null;
-  const next = lines[token.line + 1];
-  if (!next) return line.y;
-  const len = line.end - line.start;
-  const read = len > 0 ? Math.min(1, Math.max(0, (token.end - line.start) / len)) : 1;
-  return line.y + read * (next.y - line.y);
+  if (!token || !lines[token.line]) return null;
+  const next = tokens[cursor + 1];
+  if (!next) return lines[token.line].y;
+  let line = next.line;
+  if (token.line === next.line) {
+    // A palavra seguinte à próxima (uma palavra pode valer mais de um token, como os números).
+    let i = cursor + 1;
+    while (i < tokens.length && tokens[i].start === next.start) i++;
+    if (i < tokens.length && tokens[i].line !== line) line = tokens[i].line;
+  }
+  return lines[line]?.y ?? null;
 }
 
 /**

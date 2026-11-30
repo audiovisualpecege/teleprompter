@@ -1,6 +1,6 @@
-# Teleprompter
+# Tepê
 
-Teleprompter para uso interno da Chiaro Filmes, para Windows e Mac. Passa o roteiro em um ou mais monitores de TP, cada um com a sua inversão, com a rolagem feita por um operador, por pedal ou passador, ou acompanhando a voz de quem lê. Funciona sem internet.
+Tepê, o teleprompter para uso interno da Chiaro Filmes (até a 1.1.0, Teleprompter), para Windows e Mac. Passa o roteiro em um ou mais monitores de TP, cada um com a sua inversão, com a rolagem feita por um operador, por pedal ou passador, ou acompanhando a voz de quem lê. Funciona sem internet.
 
 - **Baixar:** <https://github.com/audiovisualpecege/teleprompter/releases/latest>
 - **Instalar, liberar na primeira abertura e usar no estúdio:** [docs/como-usar.md](docs/como-usar.md)

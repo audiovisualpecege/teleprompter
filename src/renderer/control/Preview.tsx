@@ -9,6 +9,7 @@ import { registerProbe } from '../shared/test-hooks';
 import { Stage } from '../shared/Stage';
 import { SPEED_MAX, SPEED_MIN, SPEED_STEP } from '@shared/defaults';
 import { stageScale } from '../shared/stage-frame';
+import { Tepe } from '../shared/Tepe';
 import { useControlStore, useLayout, useSegment, useSnapshot } from './hooks';
 
 /** Altura de uma "linha" da roda do mouse quando o sistema rola por linhas. */
@@ -21,19 +22,22 @@ export const FIRST_STEPS = ['Cole ou importe o texto', 'Abra uma saída', 'Ligue
 export function FirstSteps() {
   return (
     <div className="tp-first-steps" role="note" aria-label="Primeiros passos">
-      <h2 className="tp-panel-title">
-        <span className="tp-title-light">Primeiros</span> <span className="tp-title-bold">passos</span>
-      </h2>
-      <ol>
-        {FIRST_STEPS.map((step, i) => (
-          <li key={step}>
-            <span className="tp-step-number" aria-hidden="true">
-              {i + 1}
-            </span>
-            <span>{step}</span>
-          </li>
-        ))}
-      </ol>
+      <div>
+        <h2 className="tp-panel-title">
+          <span className="tp-title-light">Primeiros</span> <span className="tp-title-bold">passos</span>
+        </h2>
+        <ol>
+          {FIRST_STEPS.map((step, i) => (
+            <li key={step}>
+              <span className="tp-step-number" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <Tepe pose="roteiro" height={168} className="tp-first-steps-tepe" />
     </div>
   );
 }

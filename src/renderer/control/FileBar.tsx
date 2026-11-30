@@ -7,6 +7,7 @@ import { useCallback, useRef, useState } from 'react';
 import { IMPORT_LOADING_MS } from '@shared/defaults';
 import type { DocCommand, DocFailure, UnsavedChoice } from '@shared/ipc';
 import type { Result } from '@shared/types';
+import { Tepe } from '../shared/Tepe';
 import { Badge, Button, Dialog } from '../shared/ui/chiaro';
 import { useControlStore, useSnapshot, type DraftState } from './hooks';
 
@@ -118,10 +119,13 @@ export function FileBar({ draft }: FileBarProps) {
   return (
     <header className="tp-filebar">
       <div className="tp-filebar-title">
-        <h1 className="tp-brand-title">
-          <span className="tp-title-light">Tele</span>
-          <span className="tp-title-bold">prompter</span>
-        </h1>
+        <div className="tp-brand">
+          <Tepe pose="acenando" height={40} />
+          <h1 className="tp-brand-title" aria-label="Tepê">
+            <span className="tp-title-light">Te</span>
+            <span className="tp-title-bold">pê</span>
+          </h1>
+        </div>
         <span className="tp-filename" data-testid="file-name" title={snapshot.doc.filePath ?? undefined}>
           {docTitle(snapshot.doc.filePath, snapshot.doc.dirty)}
         </span>

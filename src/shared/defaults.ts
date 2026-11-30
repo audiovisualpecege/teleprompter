@@ -105,6 +105,15 @@ export const DEFAULT_APPEARANCE: Readonly<Appearance> = Object.freeze({
   bandPositionPct: 33,
 });
 
+/** Nome do programa, como aparece nas telas, nos títulos das janelas e nos avisos. */
+export const PRODUCT_NAME = 'Tepê';
+/**
+ * Pasta dos ajustes, das saídas lembradas, da recuperação e dos registros (dentro da pasta de
+ * dados do sistema). Continua com o nome antigo do programa, para quem atualiza da 1.1.0 ou de
+ * antes não perder nada.
+ */
+export const USER_DATA_DIR = 'Teleprompter';
+
 /** Nome do arquivo de ajustes e da cópia de recuperação, na pasta do usuário (ADR-008). */
 export const SETTINGS_FILE = 'ajustes.json';
 export const RECOVERY_FILE = 'recuperacao.json';

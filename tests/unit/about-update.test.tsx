@@ -21,7 +21,7 @@ describe('aviso de versão nova', () => {
   it('UT-237: com update presente, aparece o aviso com "Baixar e instalar" e "Fechar"; "Fechar" o esconde', () => {
     const { bridge } = renderApp(snapshotWith({ update: UPDATE }));
     const notice = screen.getByRole('status', { name: 'Versão nova' });
-    expect(notice).toHaveTextContent('A versão 1.1.0 do Teleprompter está disponível.');
+    expect(notice).toHaveTextContent('A versão 1.1.0 do Tepê está disponível.');
 
     fireEvent.click(within(notice).getByRole('button', { name: 'Baixar e instalar' }));
     expect(invokesOn(bridge, 'cmd:update')).toEqual([{ op: 'download' }]);
@@ -56,7 +56,11 @@ describe('aba Sobre', () => {
     const { bridge } = renderApp(snapshotWith({ voice: { state: 'listening', fault: null, engine: 'vosk', mode: 'near', lagMs: 820 } }));
     fireEvent.click(screen.getByRole('tab', { name: 'Sobre' }));
     expect(screen.getByTestId('about-version')).toHaveTextContent(`v${__APP_VERSION__}`);
-    expect(screen.getByTestId('about-version')).toHaveTextContent('v1.1.0');
+    expect(screen.getByTestId('about-version')).toHaveTextContent('v1.2.0');
+    // Correção 2: o programa se chama Tepê, com o mascote ao lado do nome.
+    expect(screen.getByRole('heading', { name: 'Tepê', level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Tepê', level: 3 })).toBeInTheDocument();
+    expect(document.querySelector('.tp-about-intro img.tp-tepe')).not.toBeNull();
     expect(screen.getByTestId('about-engine')).toHaveTextContent('Vosk');
     expect(screen.getByTestId('about-lag')).toHaveTextContent('0,8 s');
 
