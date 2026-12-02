@@ -76,6 +76,20 @@ describe('ControlApp: aparência', () => {
     expect(bridge.invokes.filter((i) => i.channel === 'cmd:appearance')).toEqual([]);
   });
 
+  it('Correção 3: "Negrito" liga e desliga o negrito em qualquer fonte', () => {
+    const { bridge } = renderApp();
+    const bold = screen.getByLabelText('Negrito') as HTMLInputElement;
+    expect(bold.checked).toBe(false);
+    fireEvent.click(bold);
+    expect(bridge.invokes.filter((i) => i.channel === 'cmd:appearance').map((i) => i.payload)).toEqual([{ bold: true }]);
+
+    bridge.invokes.length = 0;
+    bridge.emit('state:snapshot', snapshotWith({ appearance: { ...DEFAULT_APPEARANCE, fontFamily: 'Fonte Sem Bold', bold: true } }));
+    expect((screen.getByLabelText('Negrito') as HTMLInputElement).checked).toBe(true);
+    fireEvent.click(screen.getByLabelText('Negrito'));
+    expect(bridge.invokes.filter((i) => i.channel === 'cmd:appearance').map((i) => i.payload)).toEqual([{ bold: false }]);
+  });
+
   it('UT-233 a cor "#GGG" volta à cor anterior ao sair do campo', () => {
     const { bridge } = renderApp();
     const color = screen.getByLabelText('Cor do texto') as HTMLInputElement;
@@ -118,21 +132,21 @@ describe('ControlApp: prévia e editor', () => {
     expect(sendsOn(bridge, 'cmd:scroll')).toEqual([]);
   });
 
-  it('Correção 1: com a automática ligada, cada clique da roda muda a velocidade em 0,25x, sem mover o texto', () => {
+  it('Correção 3: com a automática ligada, cada clique da roda muda a velocidade em 0,25x (para cima, mais rápido), sem mover o texto', () => {
     const { bridge } = renderApp(createFakeBridge(), snapshotWith({ automation: 'auto', speed: 1 }));
     const preview = screen.getByTestId('preview');
     const speeds = () => sendsOn(bridge, 'cmd:scroll').map((s) => s.payload);
-    // Roda para baixo: mais rápido, um passo por clique, mesmo antes de o estado voltar.
-    fireEvent.wheel(preview, { deltaY: 100 });
-    fireEvent.wheel(preview, { deltaY: 100 });
+    // Roda para cima: mais rápido, um passo por clique, mesmo antes de o estado voltar.
+    fireEvent.wheel(preview, { deltaY: -100 });
+    fireEvent.wheel(preview, { deltaY: -100 });
     expect(speeds()).toEqual([
       { type: 'setSpeed', speed: 1.25 },
       { type: 'setSpeed', speed: 1.5 },
     ]);
-    // Roda para cima: mais devagar, a partir da velocidade do estado.
+    // Roda para baixo: mais devagar, a partir da velocidade do estado.
     bridge.sends.length = 0;
     bridge.emit('state:snapshot', snapshotWith({ automation: 'auto', speed: 1.5 }));
-    fireEvent.wheel(preview, { deltaY: -100 });
+    fireEvent.wheel(preview, { deltaY: 100 });
     expect(speeds()).toEqual([{ type: 'setSpeed', speed: 1.25 }]);
     // Movimentos pequenos (touchpad) somam até valer um clique.
     bridge.sends.length = 0;
@@ -141,10 +155,12 @@ describe('ControlApp: prévia e editor', () => {
     fireEvent.wheel(preview, { deltaY: 40 });
     expect(speeds()).toEqual([]);
     fireEvent.wheel(preview, { deltaY: 40 });
-    expect(speeds()).toEqual([{ type: 'setSpeed', speed: 1.5 }]);
-    // No limite, a roda não manda nada.
+    expect(speeds()).toEqual([{ type: 'setSpeed', speed: 1 }]);
+    // Nos limites, a roda não manda nada.
     bridge.sends.length = 0;
     bridge.emit('state:snapshot', snapshotWith({ automation: 'auto', speed: 3 }));
+    fireEvent.wheel(preview, { deltaY: -100 });
+    bridge.emit('state:snapshot', snapshotWith({ automation: 'auto', speed: 0.25 }));
     fireEvent.wheel(preview, { deltaY: 100 });
     expect(speeds()).toEqual([]);
   });

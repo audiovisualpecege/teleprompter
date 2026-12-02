@@ -16,6 +16,8 @@ export interface Appearance {
   fontFamily: string;
   /** 20..200, padrão 80 (px no palco 1920x1080). */
   fontSize: number;
+  /** Negrito em qualquer fonte (o navegador engrossa a que não tem bold). Padrão false. */
+  bold: boolean;
   textColor: string;
   backgroundColor: string;
   /** #RRGGBBAA, translúcida. */

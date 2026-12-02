@@ -102,6 +102,21 @@ describe('ScriptFiles: salvar', () => {
     expect(Buffer.from(second).equals(Buffer.from(first))).toBe(true);
   });
 
+  it('Correção 3: o negrito vai no .roteiro e volta ao abrir; arquivo antigo, sem o campo, abre sem negrito', async () => {
+    const t = await editedStore();
+    t.store.setAppearance({ bold: true });
+    t.platform.dialogAnswers.save = A;
+    await t.store.doc({ op: 'save' });
+    expect(JSON.parse(t.fs.text(A)).aparencia.bold).toBe(true);
+    const files = new ScriptFiles({ dialog: createFakePlatform().dialog, fs: t.fs });
+    const back = await files.read(A);
+    expect(back.ok && back.value.appearance.bold).toBe(true);
+    const old = await new ScriptFiles({ dialog: createFakePlatform().dialog }).read(join(FIX, 'valido.roteiro'));
+    expect(old.ok && old.value.appearance.bold).toBe(false);
+    // Valor que não é sim ou não fica como estava.
+    expect(t.store.setAppearance({ bold: 'sim' as unknown as boolean }).bold).toBe(true);
+  });
+
   it('a gravação segura não deixa temporário para trás', async () => {
     const t = await editedStore();
     t.platform.dialogAnswers.save = A;
@@ -121,6 +136,7 @@ describe('ScriptFiles: abrir', () => {
     expect(r.value.appearance).toEqual({
       fontFamily: 'Archivo',
       fontSize: 96,
+      bold: false,
       textColor: '#FFFF00',
       backgroundColor: '#101010',
       bandColor: '#FACE9533',

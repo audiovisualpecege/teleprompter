@@ -3,6 +3,13 @@
 Todas as versões do Tepê (até a 1.1.0, Teleprompter), com o que muda para quem usa.
 A versão segue o padrão MAJOR.MINOR.PATCH e mora só no `version` do `package.json`.
 
+## 1.3.0 (2026-12-02)
+
+Negrito em qualquer fonte e a roda do mouse no sentido certo.
+
+- Aparência: nova caixa "Negrito", ao lado da fonte. Ela deixa o texto em negrito em qualquer fonte, mesmo nas que não têm uma versão em negrito na lista; nessas, o programa engrossa as letras. O negrito vale na prévia e nas saídas de TP, e fica guardado no arquivo `.roteiro`. Roteiros antigos abrem sem negrito, como antes.
+- Roda do mouse sobre a prévia, com a rolagem automática ligada: agora para cima aumenta a velocidade e para baixo diminui (0,25x por clique). Antes era ao contrário. Com a automática parada ou com a voz, a roda continua movendo o texto como antes.
+
 ## 1.2.0 (2026-11-30)
 
 O programa agora se chama Tepê e ganhou o seu mascote. A voz também mudou.

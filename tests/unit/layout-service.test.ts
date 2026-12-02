@@ -69,6 +69,20 @@ describe('LayoutService', () => {
     expect(ctx.fonts.at(-1)).toContain('"Fonte Boa"');
   });
 
+  it('Correção 3: com o negrito ligado, mede em peso 700, o mesmo do palco, inclusive na Archivo de reserva', async () => {
+    const ctx = fakeContext(['Fonte Boa']);
+    const set = fonts(['Fonte Sumida'], ['Archivo', 'Fonte Boa']);
+    const service = new LayoutService({ fonts: set, context: () => ctx });
+    const bold = (fontFamily: string) => ({ ...req(fontFamily), appearance: { ...req(fontFamily).appearance, bold: true } });
+    await service.layout(bold('Fonte Boa'));
+    expect(ctx.fonts.at(-1)).toBe('700 80px "Fonte Boa"');
+    await service.layout(bold('Fonte Sumida'));
+    expect(ctx.fonts.at(-1)).toBe('700 80px "Archivo"');
+    expect(set.loaded.at(-1)).toBe('700 80px "Archivo"');
+    await service.layout(req('Fonte Boa'));
+    expect(ctx.fonts.at(-1)).toBe('400 80px "Fonte Boa"');
+  });
+
   it('UT-024 listFonts devolve as famílias de queryLocalFonts sem repetição e em ordem; sem permissão, só Archivo', async () => {
     const service = new LayoutService({
       fonts: fonts(),

@@ -239,10 +239,11 @@ describe('AppStore: recuperação, reabrir, importar e aparência', () => {
     expect(t.store.setAppearance(patch)).toMatchObject(expected);
   });
 
-  it('UT-212 a aparência padrão é Archivo, 80, branco, preto, faixa pêssego, normal, centro, 10 e 33', async () => {
+  it('UT-212 a aparência padrão é Archivo, 80, sem negrito, branco, preto, faixa pêssego, normal, centro, 10 e 33', async () => {
     expect(DEFAULT_APPEARANCE).toEqual({
       fontFamily: 'Archivo',
       fontSize: 80,
+      bold: false,
       textColor: '#FFFFFF',
       backgroundColor: '#000000',
       bandColor: '#FACE9533',

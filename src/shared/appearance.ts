@@ -41,6 +41,7 @@ export function sanitizeAppearance(
   return {
     fontFamily: font,
     fontSize: num(p.fontSize, FONT_SIZE_MIN, FONT_SIZE_MAX, base.fontSize),
+    bold: typeof p.bold === 'boolean' ? p.bold : base.bold,
     textColor: color(p.textColor, base.textColor),
     backgroundColor: color(p.backgroundColor, base.backgroundColor),
     bandColor: color(p.bandColor, base.bandColor),

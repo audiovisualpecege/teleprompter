@@ -30,9 +30,9 @@ export interface LayoutServiceDeps {
   queryLocalFonts?: () => Promise<{ family: string }[]>;
 }
 
-/** Fonte CSS do canvas com o tamanho e a família (entre aspas). */
-export function cssFont(size: number, family: string): string {
-  return `400 ${size}px "${family.replace(/["\\]/g, '')}"`;
+/** Fonte CSS do canvas com o peso (700 no negrito, o mesmo do palco), o tamanho e a família (entre aspas). */
+export function cssFont(size: number, family: string, bold = false): string {
+  return `${bold ? 700 : 400} ${size}px "${family.replace(/["\\]/g, '')}"`;
 }
 
 /** Fontes genéricas de comparação para saber se uma família existe de fato. */
@@ -79,10 +79,10 @@ export class LayoutService {
     });
   }
 
-  /** Mede com a fonte e o tamanho dados. */
-  measurer(family: string, size: number): Measure {
+  /** Mede com a fonte, o tamanho e o peso dados. */
+  measurer(family: string, size: number, bold = false): Measure {
     const ctx = this.deps.context();
-    const font = cssFont(size, family);
+    const font = cssFont(size, family, bold);
     return (text: string) => {
       ctx.font = font;
       return ctx.measureText(text).width;
@@ -94,9 +94,10 @@ export class LayoutService {
     const found = wanted === FALLBACK_FONT || (await this.available(wanted, req.appearance.fontSize));
     if (!found) await this.available(FALLBACK_FONT);
     const family = found ? wanted : FALLBACK_FONT;
+    const { bold, fontSize } = req.appearance;
     // A Archivo vem do programa: garante que ela já carregou antes de medir.
-    if (family === FALLBACK_FONT) await this.deps.fonts.load(cssFont(req.appearance.fontSize, family)).catch(() => []);
-    return layoutScript(req.text, req.appearance, this.measurer(family, req.appearance.fontSize), {
+    if (family === FALLBACK_FONT) await this.deps.fonts.load(cssFont(fontSize, family, bold)).catch(() => []);
+    return layoutScript(req.text, req.appearance, this.measurer(family, fontSize, bold), {
       revision: req.revision,
       missingFont: found ? null : wanted,
     });

@@ -132,7 +132,9 @@ export function Stage({ layout, appearance: current, segment, now, viewport: fix
             transform: `scale(${frame.scale})`,
             fontFamily,
             fontSize: appearance.fontSize,
-            fontWeight: 400,
+            // Negrito com o mesmo peso da medição; a fonte sem bold é engrossada pelo navegador.
+            fontWeight: appearance.bold ? 700 : 400,
+            fontSynthesis: 'weight',
             color: appearance.textColor,
             whiteSpace: 'pre',
           }}

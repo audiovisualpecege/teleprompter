@@ -2,7 +2,7 @@
 
 O Tepê, o teleprompter da Chiaro Filmes, passa o roteiro nos monitores de TP do estúdio, com a rolagem feita por um operador ou acompanhando a sua voz. Funciona sem internet, no Windows e no Mac.
 
-Versão deste guia: 1.2.0. Até a 1.1.0, o programa se chamava Teleprompter; quem atualiza mantém os ajustes, as saídas lembradas e os atalhos.
+Versão deste guia: 1.3.0. Até a 1.1.0, o programa se chamava Teleprompter; quem atualiza mantém os ajustes, as saídas lembradas e os atalhos.
 
 ## 1. Baixar o instalador
 
@@ -10,9 +10,9 @@ Os instaladores ficam na página de versões do programa: <https://github.com/au
 
 | Computador | Arquivo |
 |---|---|
-| Windows 10 ou 11 (64 bits) | `Tepe-1.2.0-win-x64.exe` |
-| Mac com Apple Silicon (M1, M2, M3, M4) | `Tepe-1.2.0-mac-arm64.dmg` |
-| Mac com processador Intel | `Tepe-1.2.0-mac-x64.dmg` |
+| Windows 10 ou 11 (64 bits) | `Tepe-1.3.0-win-x64.exe` |
+| Mac com Apple Silicon (M1, M2, M3, M4) | `Tepe-1.3.0-mac-arm64.dmg` |
+| Mac com processador Intel | `Tepe-1.3.0-mac-x64.dmg` |
 
 No Mac, para saber qual é o seu: menu Apple, "Sobre Este Mac". Se aparecer "Chip Apple M...", use o `arm64`; se aparecer "Processador Intel", use o `x64`.
 
@@ -20,7 +20,7 @@ O instalador já traz tudo, inclusive o reconhecimento de voz. Depois de instala
 
 ## 2. Instalar no Windows
 
-1. Abra `Tepe-1.2.0-win-x64.exe`.
+1. Abra `Tepe-1.3.0-win-x64.exe`.
 2. O instalador não tem assinatura de código, então o Windows pode mostrar a tela azul "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**. Isso só acontece na primeira vez.
 3. Escolha a pasta (ou deixe a sugerida) e conclua.
 4. O Tepê aparece no menu Iniciar e na Área de Trabalho, com o ícone do teleprompter.
@@ -29,24 +29,24 @@ Para atualizar, instale a versão nova por cima. Os ajustes deste computador (sa
 
 ## 3. Instalar no Mac e liberar na primeira abertura
 
-1. Abra o arquivo `.dmg` e arraste o **Tepê** para a pasta **Aplicativos**.
-2. Abra a pasta Aplicativos e dê dois cliques no Tepê.
+1. Abra o arquivo `.dmg` e arraste o **Tepe** para a pasta **Aplicativos** (no Mac, o nome do app vai sem acento; as telas do programa dizem Tepê). Se a versão antiga, **Teleprompter**, estiver lá, arraste-a para o Lixo: os ajustes continuam.
+2. Abra a pasta Aplicativos e dê dois cliques no Tepe.
 3. O programa não tem assinatura da Apple, então o Mac avisa que não pode verificar o desenvolvedor. Faça uma vez:
-   - No macOS 15 (Sequoia) ou mais novo: clique em **OK** no aviso, abra **Ajustes do Sistema**, **Privacidade e Segurança**, role até o fim e clique em **Abrir Mesmo Assim** ao lado do Tepê. Confirme com a senha do Mac e clique em **Abrir**.
-   - No macOS 14 (Sonoma) ou anterior: na pasta Aplicativos, clique no Tepê com o botão direito (ou Control e clique), escolha **Abrir** e, no aviso, clique em **Abrir** de novo.
+   - No macOS 15 (Sequoia) ou mais novo: clique em **OK** no aviso, abra **Ajustes do Sistema**, **Privacidade e Segurança**, role até o fim e clique em **Abrir Mesmo Assim** ao lado do Tepe. Confirme com a senha do Mac e clique em **Abrir**.
+   - No macOS 14 (Sonoma) ou anterior: na pasta Aplicativos, clique no Tepe com o botão direito (ou Control e clique), escolha **Abrir** e, no aviso, clique em **Abrir** de novo.
 4. Se o Mac disser que o app "está danificado", abra o Terminal e rode o comando abaixo, depois abra o programa de novo:
 
    ```
-   xattr -dr com.apple.quarantine /Applications/Tepê.app
+   xattr -dr com.apple.quarantine /Applications/Tepe.app
    ```
 
-Depois da primeira vez, o Tepê abre normalmente, pelo Dock ou pelo Launchpad.
+Depois da primeira vez, o Tepe abre normalmente, pelo Dock ou pelo Launchpad.
 
 ## 4. Permissão do microfone
 
 A rolagem por voz precisa do microfone. O áudio é processado só neste computador e nada sai dele.
 
-- **Mac:** na primeira vez que você liga a voz, o Mac pergunta se o Tepê pode usar o microfone. Clique em **Permitir**. Se negou sem querer: **Ajustes do Sistema**, **Privacidade e Segurança**, **Microfone**, ligue o Tepê e ligue a voz de novo.
+- **Mac:** na primeira vez que você liga a voz, o Mac pergunta se o Tepe pode usar o microfone. Clique em **Permitir**. Se negou sem querer: **Ajustes do Sistema**, **Privacidade e Segurança**, **Microfone**, ligue o Tepe e ligue a voz de novo.
 - **Windows:** se a voz disser que não tem permissão, abra **Configurações**, **Privacidade e segurança**, **Microfone** e ligue "Permitir que aplicativos da área de trabalho acessem o microfone".
 
 ## 5. Preparar o roteiro
@@ -55,7 +55,7 @@ Na primeira abertura, a tela de controle mostra os três passos: colar ou import
 
 1. Cole o texto no editor, à direita, ou use **Importar** para trazer um `.txt` ou `.docx`. Do `.docx` vem só o texto; tabelas e imagens ficam de fora, e o programa avisa o que deixou de fora.
 2. Clique em **Confirmar alterações**. Só o texto confirmado vai para a prévia e para as saídas. Enquanto você edita, as saídas continuam no texto anterior, sem pular; **Descartar** volta ao texto confirmado.
-3. Na aba **Aparência**, escolha a fonte, o tamanho (de 20 a 300), as cores do texto, do fundo e da faixa de leitura, a caixa, o alinhamento, as margens e a posição da faixa. A prévia mostra o resultado na hora.
+3. Na aba **Aparência**, escolha a fonte, se quer o texto em **Negrito** (vale para qualquer fonte, mesmo as que não têm negrito na lista), o tamanho (de 20 a 300), as cores do texto, do fundo e da faixa de leitura, a caixa, o alinhamento, as margens e a posição da faixa. A prévia mostra o resultado na hora.
 4. **Salvar** grava o roteiro como arquivo `.roteiro`, com o texto e a aparência. Dois cliques num `.roteiro` abrem o programa com ele pronto.
 
 Se o programa fechar sem salvar (queda de energia, por exemplo), na próxima abertura ele oferece recuperar o texto.
@@ -79,7 +79,7 @@ Use os botões grandes abaixo da prévia ou os atalhos:
 
 - **Iniciar** e **Pausar** a rolagem automática.
 - **-** e **+** mudam a velocidade (de 0,25x a 3,00x, de 0,25 em 0,25). A velocidade fica guardada.
-- **Subir** e **Descer** movem uma linha. A roda do mouse sobre a prévia também rola o texto; com a rolagem automática ligada, ela muda a velocidade (para baixo, mais rápido; para cima, mais devagar; 0,25x por clique).
+- **Subir** e **Descer** movem uma linha. A roda do mouse sobre a prévia também rola o texto; com a rolagem automática ligada, ela muda a velocidade (para cima, mais rápido; para baixo, mais devagar; 0,25x por clique).
 - **Voltar ao início** leva a primeira linha à faixa.
 
 Todas as telas (prévia e saídas) ficam sempre no mesmo ponto.
@@ -116,7 +116,7 @@ Os botões, as teclas e o pedal valem sempre por cima da voz, e a voz continua d
 
 ## 10. Versão, versão nova e voltar ao padrão
 
-- A versão aparece no canto inferior direito da tela de controle (por exemplo, `v1.2.0`) e na aba **Sobre**.
+- A versão aparece no canto inferior direito da tela de controle (por exemplo, `v1.3.0`) e na aba **Sobre**.
 - Quando sai uma versão nova, a tela de controle avisa ao abrir. **Baixar e instalar** baixa o instalador para a pasta Downloads e o abre; siga o instalador como na primeira vez. **Fechar** esconde o aviso até a próxima abertura. Sem internet, nada aparece. As saídas nunca mostram o aviso.
 - A aba **Sobre** mostra também o motor de voz em uso, o atraso médio da voz e o botão **Abrir pasta de registros**. Ao relatar um problema, diga a versão e envie os arquivos dessa pasta.
 - **Voltar ao padrão**, na aba Sobre, pede confirmação e devolve todos os ajustes deste computador: velocidade 1,00x, voz no modo "Perto" com o Vosk, atalhos padrão e saídas sem inversão. Os roteiros salvos não mudam.
@@ -127,7 +127,7 @@ Faça esta conferência na instalação de cada estúdio e a cada versão nova, 
 
 **Instalação**
 
-- [ ] O programa instala e abre no tema escuro, com `v1.2.0` no canto inferior direito.
+- [ ] O programa instala e abre no tema escuro, com `v1.3.0` no canto inferior direito.
 - [ ] O atalho do menu Iniciar (Windows) ou o Dock (Mac) mostra o ícone do teleprompter.
 - [ ] Com o cabo de rede desligado e o Wi-Fi desligado, o programa abre e a voz chega a "Ouvindo".
 

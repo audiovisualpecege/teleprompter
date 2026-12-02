@@ -96,6 +96,7 @@ export const FALLBACK_FONT = 'Archivo';
 export const DEFAULT_APPEARANCE: Readonly<Appearance> = Object.freeze({
   fontFamily: 'Archivo',
   fontSize: 80,
+  bold: false,
   textColor: '#FFFFFF',
   backgroundColor: '#000000',
   bandColor: '#FACE9533',

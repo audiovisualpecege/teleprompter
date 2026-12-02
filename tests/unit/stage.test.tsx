@@ -76,6 +76,17 @@ describe('Stage', () => {
     expect((container.querySelector('.tp-stage-lines') as HTMLElement).style.whiteSpace).toBe('pre');
   });
 
+  it('Correção 3: com o negrito ligado, desenha em peso 700 e deixa o navegador engrossar a fonte que não tem bold', () => {
+    const lines = (bold: boolean) =>
+      stage(layoutOf('Texto', { ...DEFAULT_APPEARANCE, fontFamily: 'Fonte Sem Bold', bold }), 0).container.querySelector(
+        '.tp-stage-lines',
+      ) as HTMLElement;
+    expect(lines(false).style.fontWeight).toBe('400');
+    const on = lines(true);
+    expect(on.style.fontWeight).toBe('700');
+    expect(on.style.fontSynthesis).toBe('weight');
+  });
+
   it('com a fonte ausente, desenha em Archivo, a mesma usada para medir', () => {
     const layout = { ...layoutOf('Texto', { ...DEFAULT_APPEARANCE, fontFamily: 'Fonte Sumida' }), missingFont: 'Fonte Sumida' };
     const { container } = stage(layout, 0);

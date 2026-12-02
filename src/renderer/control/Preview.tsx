@@ -1,7 +1,8 @@
 /**
  * Prévia sincronizada (US-014): o mesmo `Stage` das saídas, sem inversão, com as
  * linhas-guia das margens. A roda do mouse sobre ela manda `cmd:scroll nudge` (px lógicos);
- * com a rolagem automática ligada, muda a velocidade (`setSpeed`), um passo por clique.
+ * com a rolagem automática ligada, muda a velocidade (`setSpeed`), um passo por clique
+ * (para cima, mais rápido; para baixo, mais devagar).
  * Na primeira abertura, sem texto confirmado nem saídas, mostra os três passos.
  */
 import { useEffect, useRef } from 'react';
@@ -64,8 +65,8 @@ export function Preview() {
       const unit = e.deltaMode === 1 ? WHEEL_LINE_PX : e.deltaMode === 2 ? rect.height || WHEEL_LINE_PX * 10 : 1;
       const snapshot = store.getSnapshot();
       if (snapshot.automation === 'auto') {
-        // Roda para baixo, mais rápido; para cima, mais devagar.
-        const delta = e.deltaY * unit;
+        // Roda para cima, mais rápido; para baixo, mais devagar.
+        const delta = -e.deltaY * unit;
         if (!Number.isFinite(delta) || delta === 0) return;
         if (Math.sign(delta) !== Math.sign(notch)) notch = 0;
         notch += delta;

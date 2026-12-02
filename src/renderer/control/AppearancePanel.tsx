@@ -1,5 +1,5 @@
 /**
- * Painel de aparência (US-008 a US-013): fonte, tamanho, cores do texto, do fundo e da
+ * Painel de aparência (US-008 a US-013): fonte, negrito, tamanho, cores do texto, do fundo e da
  * faixa, caixa, alinhamento, margens e posição da faixa. Cada mudança vai ao principal
  * (`cmd:appearance`), que prende os valores aos limites e pede nova diagramação.
  * Contraste baixo entre texto e fundo mostra um aviso, sem bloquear.
@@ -17,7 +17,7 @@ import {
 import { isLowContrast } from '@shared/text';
 import type { Appearance, LetterCase, TextAlign } from '@shared/types';
 import { Icon } from '../shared/ui/Icon';
-import { Radio, Select } from '../shared/ui/chiaro';
+import { Checkbox, Radio, Select } from '../shared/ui/chiaro';
 import { ColorField, NumberField } from './fields';
 import { useControlStore, useSnapshot } from './hooks';
 
@@ -67,6 +67,10 @@ export function AppearancePanel() {
           options={fontOptions(fonts, appearance.fontFamily)}
           onChange={(e) => apply({ fontFamily: e.target.value })}
         />
+        <fieldset className="tp-fieldset">
+          <legend className="tp-field-label">Estilo</legend>
+          <Checkbox label="Negrito" checked={appearance.bold} onChange={(bold) => apply({ bold })} />
+        </fieldset>
         <NumberField
           label="Tamanho"
           value={appearance.fontSize}
