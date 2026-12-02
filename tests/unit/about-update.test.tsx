@@ -56,7 +56,7 @@ describe('aba Sobre', () => {
     const { bridge } = renderApp(snapshotWith({ voice: { state: 'listening', fault: null, engine: 'vosk', mode: 'near', lagMs: 820 } }));
     fireEvent.click(screen.getByRole('tab', { name: 'Sobre' }));
     expect(screen.getByTestId('about-version')).toHaveTextContent(`v${__APP_VERSION__}`);
-    expect(screen.getByTestId('about-version')).toHaveTextContent('v1.3.0');
+    expect(screen.getByTestId('about-version')).toHaveTextContent('v1.4.0');
     // Correção 2: o programa se chama Tepê, com o mascote ao lado do nome.
     expect(screen.getByRole('heading', { name: 'Tepê', level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Tepê', level: 3 })).toBeInTheDocument();

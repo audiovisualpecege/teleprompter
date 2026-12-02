@@ -165,6 +165,29 @@ describe('ControlApp: prévia e editor', () => {
     expect(speeds()).toEqual([]);
   });
 
+  it('Correção 4: o clique na prévia inicia, pausa e retoma a rolagem automática; sem texto, nada', () => {
+    const { bridge } = renderApp();
+    const preview = screen.getByTestId('preview');
+    const scrolls = () => sendsOn(bridge, 'cmd:scroll').map((s) => s.payload);
+    // Sem texto confirmado, o clique não manda nada (como o botão Iniciar desabilitado).
+    fireEvent.click(preview);
+    expect(scrolls()).toEqual([]);
+    // Com texto e parada: inicia.
+    bridge.emit('state:snapshot', snapshotWith({ doc: { draftText: 'Texto', confirmedText: 'Texto' } }));
+    fireEvent.click(preview);
+    expect(scrolls()).toEqual([{ type: 'autoStart' }]);
+    // Rolando: pausa.
+    bridge.sends.length = 0;
+    bridge.emit('state:snapshot', snapshotWith({ doc: { draftText: 'Texto', confirmedText: 'Texto' }, automation: 'auto' }));
+    fireEvent.click(preview);
+    expect(scrolls()).toEqual([{ type: 'autoPause' }]);
+    // Pausada: retoma de onde parou.
+    bridge.sends.length = 0;
+    bridge.emit('state:snapshot', snapshotWith({ doc: { draftText: 'Texto', confirmedText: 'Texto' } }));
+    fireEvent.click(preview);
+    expect(scrolls()).toEqual([{ type: 'autoStart' }]);
+  });
+
   it('UT-235 a prévia desenha as linhas-guia em marginPct e 100 - marginPct da largura', () => {
     const { bridge, view } = renderApp();
     bridge.emit('state:snapshot', snapshotWith({ appearance: { ...DEFAULT_APPEARANCE, marginPct: 15 } }));

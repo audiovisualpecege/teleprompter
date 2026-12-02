@@ -3,6 +3,12 @@
 Todas as versões do Tepê (até a 1.1.0, Teleprompter), com o que muda para quem usa.
 A versão segue o padrão MAJOR.MINOR.PATCH e mora só no `version` do `package.json`.
 
+## 1.4.0 (2026-12-02)
+
+Clique na prévia para iniciar e pausar a rolagem.
+
+- Prévia da tela de controle: um clique sobre o texto faz o mesmo que o botão Iniciar/Pausar. Parada, o clique começa a rolagem automática; rolando, o clique pausa; outro clique retoma de onde parou. Sem texto confirmado, o clique não faz nada. Como o botão Iniciar, começar a rolagem pelo clique desliga a voz, se estiver ligada.
+
 ## 1.3.0 (2026-12-02)
 
 Negrito em qualquer fonte e a roda do mouse no sentido certo.

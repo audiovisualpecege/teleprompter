@@ -3,6 +3,7 @@
  * linhas-guia das margens. A roda do mouse sobre ela manda `cmd:scroll nudge` (px lógicos);
  * com a rolagem automática ligada, muda a velocidade (`setSpeed`), um passo por clique
  * (para cima, mais rápido; para baixo, mais devagar).
+ * Um clique nela faz o mesmo que o botão Iniciar/Pausar: inicia, pausa e retoma a rolagem automática.
  * Na primeira abertura, sem texto confirmado nem saídas, mostra os três passos.
  */
 import { useEffect, useRef } from 'react';
@@ -102,10 +103,18 @@ export function Preview() {
   }, [store]);
 
   const firstRun = snapshot.doc.confirmedText === '' && snapshot.outputs.length === 0;
+  const hasText = snapshot.doc.confirmedText !== '';
+
+  // Clique: como o botão Iniciar/Pausar (sem texto confirmado, nada).
+  const onClick = (): void => {
+    const current = store.getSnapshot();
+    if (current.doc.confirmedText === '') return;
+    store.bridge?.send('cmd:scroll', { type: current.automation === 'auto' ? 'autoPause' : 'autoStart' });
+  };
 
   return (
     <section className="tp-preview" aria-label="Prévia">
-      <div className="tp-preview-frame" ref={boxRef} data-testid="preview">
+      <div className="tp-preview-frame" ref={boxRef} data-testid="preview" data-clickable={hasText || undefined} onClick={onClick}>
         <Stage
           layout={snapshot.doc.confirmedText === '' ? null : layout}
           appearance={snapshot.appearance}

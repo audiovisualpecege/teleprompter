@@ -101,6 +101,11 @@
   overflow: hidden;
   background: var(--surface-sunken);
 }
+/* Com texto, um clique na prévia inicia ou pausa a rolagem automática. */
+.tp-preview-frame[data-clickable] {
+  cursor: pointer;
+  user-select: none;
+}
 .tp-stage-guide {
   position: absolute;
   top: 0;
